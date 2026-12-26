@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import ctypes
+import os
 from pathlib import Path
 import sys
 import time
@@ -66,6 +67,7 @@ class TextRoutingTests(unittest.TestCase):
             self.assertTrue(data["is_self"])
             self.assertEqual(data["msg"], text)
 
+    @unittest.skipUnless(os.name == "nt", "Windows-only native bridge")
     def test_native_service_skips_recent_bot_text_but_allows_players(self):
         if str(NATIVE) not in sys.path:
             sys.path.insert(0, str(NATIVE))
