@@ -91,3 +91,4 @@ tests/                  本地测试
 tools/                   本地配置初始化和发布前检查
 ```
 
+- opus minimal probe 2026-12-26
